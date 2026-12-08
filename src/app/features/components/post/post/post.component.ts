@@ -1,12 +1,14 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, input, OnInit, signal, WritableSignal } from '@angular/core';
 import { PostsService } from '../../../../core/services/post/posts.service';
 import { IPost } from './../../../../posts/ipost.interface';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ProfileComponent } from '../../../profile/profile/profile.component';
+import { CommentComponent } from './comments/comment/comment.component';
 
 @Component({
   selector: 'app-post',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, CommentComponent],
   templateUrl: './post.component.html',
   styleUrl: './post.component.css',
 })
@@ -16,9 +18,18 @@ export class PostComponent implements OnInit {
   imgURl = signal<string | ArrayBuffer | null | undefined>('');
   postBody: FormControl = new FormControl();
   postPrivacy: FormControl = new FormControl('public');
-
   posts: WritableSignal<IPost[]> = signal([]);
+  post = input.required<IPost>();
+  showComments = signal<boolean>(false);
+  extraCommentsCount = signal<number>(0);
 
+  toggleComments(): void {
+    this.showComments.update((prev) => !prev);
+  }
+
+  onCommentAdded(): void {
+    this.extraCommentsCount.update((c) => c + 1);
+  }
   getAllPosts() {
     this._PostService.GetAllPosts().subscribe({
       next: (res) => {

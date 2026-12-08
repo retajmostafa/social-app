@@ -24,6 +24,9 @@ export class PostsService {
   }
 
   getSinglePOst(postId:string):Observable<any>{
-    return this._HttpClient.get(`${environment.baseURL}/post/${postId}`)
+    return this._HttpClient.get(`${environment.baseURL}/posts/${postId}` , this.header)
+  }
+   getUserPost(userId:string):Observable<any>{
+    return this._HttpClient.get(`${environment.baseURL}/users/${userId}/posts` ,  this.header )  
   }
 }

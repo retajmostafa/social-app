@@ -28,8 +28,6 @@ export class LoginComponent {
 
  login() {
 
-  alert('LOGIN FUNCTION CALLED!');
-
    console.log('LOGIN FUNCTION CALLED!');
   if (this.loginForm.invalid) {
     this.loginForm.markAllAsTouched();
